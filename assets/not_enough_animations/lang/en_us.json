@@ -1,0 +1,8 @@
+{
+  "not_enough_animations.enabled": "Animations",
+  "not_enough_animations.eating": "Eating & Drinking",
+  "not_enough_animations.maps": "Map Holding",
+  "not_enough_animations.climbing": "Ladder Climbing",
+  "not_enough_animations.boats": "Boat Rowing",
+  "key.not_enough_animations.toggle": "Toggle Animations"
+}

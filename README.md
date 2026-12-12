@@ -11,3 +11,13 @@ A native Horizon mod by **CayMac** that brings essential third-person player ani
 
 ## License
 MIT License - Copyright (c) 2026 CayMac
+
+## Current Horizon SDK
+
+The native source in `src/` replaces the legacy loader. The old signed `.hnmod` files are historical releases. Use the revision pinned in `horizon-mod.toml` for the current source.
+
+The mod updates each player's own Horizon body pose after vanilla animation. Existing emotes take priority. Eating and drinking follow the active hand and item animation. Maps leave an occupied hand free. Climbing uses current climbable state, and the driver's arms follow the two paddle clocks independently. The unbound **Toggle Animations** control changes the same master switch shown on the settings page.
+
+This port covers CayMac's four animation families. It does not include every animation in the separate Java mod, such as crawling, falling, lanterns and horseback poses.
+
+With the matching SDK, run `cargo horizon-mod check`, `cargo test --lib` and `cargo horizon-mod build`. The Horizon launcher’s native build also compiles the player model adapter against the game.

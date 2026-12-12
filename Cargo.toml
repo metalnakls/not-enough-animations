@@ -7,7 +7,5 @@ description = "Brings realistic third-person animations for eating, drinking, ma
 license = "MIT"
 repository = "https://github.com/CayMac97/not-enough-animations"
 
-[lib]
-crate-type = ["cdylib", "rlib"]
-
 [dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

@@ -2,9 +2,30 @@ id = "not_enough_animations"
 name = "Not Enough Animations"
 version = "1.0.2"
 authors = ["CayMac"]
-owners = ["CayMac97"]
 license = "MIT"
 description = "Brings realistic third-person animations for eating, drinking, map holding, ladder climbing, and boat rowing."
-source = "https://github.com/CayMac97/not-enough-animations"
-icon = "icon.png"
-kind = "native-mod"
+homepage = "https://github.com/CayMac97/not-enough-animations"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "334d6d20fe6c1506e7ada5fe46d6fba44fcc915a"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.module]]
+id = "poses"
+file = "crates/horizon-client/src/game.rs"
+name = "nea_poses"
+source = "src/glue.rs"
+
+[[native.mixin]]
+id = "frame"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::render_frame_pre::Game<'_>::native_render_frame_pre"
+helper = "src/frame.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "partial", ty = "f32", value = "world_partial_tick" },
+]
